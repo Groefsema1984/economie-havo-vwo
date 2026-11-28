@@ -17,12 +17,12 @@ const SM_OPT = {doel:1, uitleg:1, begrip:1, oef:1, opg:0, ex:1, exN:2, antw:1, k
 let SM=null, SM_CACHE={};
 function smStaat(){
   if(SM) return SM; let s=null; try{ s=JSON.parse(localStorage.getItem(SM_KEY)||'null') }catch(e){}
-  SM=Object.assign({n:'', h:'', sel:{}, uit:{}, titel:''}, s||{}); SM.opt=Object.assign({}, SM_OPT, (s&&s.opt)||{});
+  SM=Object.assign({n:'', h:'', sel:{}, uit:{}, titel:''}, s||{}); SM.opt=Object.assign({}, SM_OPT, SM_CFG.opt||{}, (s&&s.opt)||{});
   if(!SM.n && typeof NIVEAUS!=='undefined') SM.n=Object.keys(NIVEAUS)[0];
   return SM }
 function smBewaar(){ try{ localStorage.setItem(SM_KEY, JSON.stringify(SM)) }catch(e){} }
 const smHeeftLagen = () => typeof laagVan==='function' && typeof BEGRIP_LAAG!=='undefined';
-function smLaag(b, n){ if(!smHeeftLagen()) return null; try{ return laagVan(b, n) }catch(e){ return null } }
+function smLaag(b, n){ if(!smHeeftLagen()) return undefined; try{ return laagVan(b, n) }catch(e){ return null } }
 const smNivNaam = n => (typeof NIVEAUS!=='undefined'&&NIVEAUS[n]) ? NIVEAUS[n] : '';
 
 // alle begrippen met hun omschrijving (uit de begrippenlijsten per wereld)
@@ -33,7 +33,8 @@ function smBegrippen(){ if(SM_CACHE.B) return SM_CACHE.B; const B={};
 
 const smExLabel = v => { const tv=v.tv===1?'I':v.tv===2?'II':v.tv===3?'III':(v.tv||'');
   const niv=v.niv?smNivNaam(v.niv)+' ':''; return `Examen ${niv}${v.jaar||''}${tv?'-'+tv:''}, vraag ${v.nr||'?'}${v.pnt?` (${v.pnt}p)`:''}` };
-const smExAntw = v => v.model || (v.o&&v.o[v.a]!=null ? v.o[v.a] : '') || '';
+const smOptie = x => /^\d{3,}$/.test(String(x)) ? String(x).split('').join(' → ') : String(x);   // volgordevragen: 12435 → 1 → 2 → 4 …
+const smExAntw = v => v.model || (v.o&&v.o[v.a]!=null ? 'ABCDEFGH'[v.a]+'. '+smOptie(v.o[v.a]) : '') || '';
 
 // één paragraaf (level) omzetten naar de onderdelen van een samenvatting
 function smParagraaf(l, n){
@@ -42,12 +43,12 @@ function smParagraaf(l, n){
   const uitleg=auto?[]:(l.uitleg||[]).filter(u=>u&&(u.x||u.t));
   const namen=[]; const voeg=b=>{ if(b&&!namen.includes(b)) namen.push(b) };
   (l.bg||[]).forEach(voeg); if(auto) l.uitleg.forEach(u=>voeg(u.t)); vr.forEach(v=>voeg(v.b));
-  const kp={}; vr.forEach(v=>{ if(v.t==='koppel'&&v.p&&/begrip|omschrijving/i.test(v.q||'')) v.p.forEach(p=>{ kp[p[0]]=p[1]; voeg(p[0]) }) });
+  const kp={}; vr.forEach(v=>{ if(v.t==='koppel'&&v.p&&/omschrijving|betekenis/i.test(v.q||'')) v.p.forEach(p=>{ kp[p[0]]=p[1]; voeg(p[0]) }) });
   const begrippen=namen.map(b=>({b, d:B[b]||kp[b]||'', lg:smLaag(b,n)})).filter(x=>x.d&&x.lg!==null);
   const oef=vr.filter(v=>v.t==='mc'&&!v.b&&!v.ex&&Array.isArray(v.o)&&v.o[v.a]!=null&&!/^Welk begrip/i.test(v.q)).slice(0,3)
     .map(v=>({q:v.q, a:v.o[v.a], o:v.o, u:v.u||''}));
   const opg=vr.filter(v=>v.t==='open'&&!v.ex&&v.model).map(v=>({titel:v.titel||'', q:v.q, a:v.model, pnt:v.pnt}));
-  const ex=vr.filter(v=>v.ex).map(v=>({lab:smExLabel(v), titel:v.titel||'', ctx:v.ctx||'', q:v.q, a:smExAntw(v), img:!!(v.img&&v.img.length), jaar:v.jaar||0}))
+  const ex=vr.filter(v=>v.ex).map(v=>({lab:smExLabel(v), titel:v.titel||'', ctx:v.ctx||'', q:v.q, a:smExAntw(v), o:Array.isArray(v.o)&&v.o.length?v.o:null, img:!!(v.img&&v.img.length)&&/\bbron|figuur|tabel|grafiek|afbeelding|informatie/i.test((v.q||'')+(v.ctx||'')), jaar:v.jaar||0}))
     .sort((a,b)=>(a.img-b.img)||(b.jaar-a.jaar));
   const et=[...new Set(vr.map(v=>v.e).filter(e=>typeof EINDTERMEN!=='undefined'&&EINDTERMEN[e]))];
   return {id:l.id, titel:l.naam, doel:(l.doel&&l.doel!==l.naam)?l.doel:(l.kort||''), uitleg, begrippen, oef, opg, ex, et}
@@ -67,7 +68,7 @@ function smHoofdstukken(n){
   if(SM_CFG.exPerHfd && typeof EXAMEN!=='undefined') out.forEach(h=>{
     const et=new Set(h.pars.flatMap(p=>p.et));
     h.ex=EXAMEN.vragen.filter(v=>et.has(v.e)&&(!n||!v.niv||v.niv===n))
-      .map(v=>({lab:smExLabel(v), titel:v.titel||'', ctx:v.ctx||'', q:v.q, a:smExAntw(v), img:!!(v.img&&v.img.length), jaar:v.jaar||0, et:v.e}))
+      .map(v=>({lab:smExLabel(v), titel:v.titel||'', ctx:v.ctx||'', q:v.q, a:smExAntw(v), o:Array.isArray(v.o)&&v.o.length?v.o:null, img:!!(v.img&&v.img.length)&&/\bbron|figuur|tabel|grafiek|afbeelding|informatie/i.test((v.q||'')+(v.ctx||'')), jaar:v.jaar||0, et:v.e}))
       .filter(v=>v.a).sort((a,b)=>(a.img-b.img)||(b.jaar-a.jaar)) });
   const r=out.filter(h=>h.pars.length).sort((a,b)=>a.sort-b.sort); SM_CACHE[ck]=r; return r }
 
@@ -138,7 +139,7 @@ function smDocument(lijst, titel, alles){
   const groepen=[]; lijst.forEach(({h,p})=>{ let g=groepen.find(x=>x.h===h); if(!g){ g={h,pars:[]}; groepen.push(g) } g.pars.push(p) });
   const exBlok=(e)=>{ nr++; if(o.antw&&e.a) antw.push({nr, a:e.a, lab:e.lab});
     return `<div class="sm-vraag"><div class="sm-lab">${nr}. ${esc(e.lab)}${e.titel?` · ${esc(e.titel)}`:''}${e.img?' · <i>bij deze vraag hoort een bron uit het examen</i>':''}</div>
-      ${e.ctx?`<div class="sm-ctx">${smTxt(e.ctx.length>900?e.ctx.slice(0,900).replace(/\s+\S*$/,'')+' …':e.ctx)}</div>`:''}<div>${smTxt(e.q)}</div>${o.antw?'':`<div class="sm-antw"><b>Antwoord:</b> ${smTxt(e.a)}</div>`}</div>` };
+      ${e.ctx?`<div class="sm-ctx">${smTxt(e.ctx.length>900?e.ctx.slice(0,900).replace(/\s+\S*$/,'')+' …':e.ctx)}</div>`:''}<div>${smTxt(e.q)}</div>${e.o?`<ol type="A" class="sm-opties">${e.o.map(x=>`<li>${esc(smOptie(x))}</li>`).join('')}</ol>`:''}${o.antw?'':`<div class="sm-antw"><b>Antwoord:</b> ${smTxt(e.a)}</div>`}</div>` };
   const par=p=>{
     const uitleg=o.uitleg?p.uitleg.filter((u,i)=>alles||!s.uit[p.id+'|'+i]):[];
     const bg=o.begrip?p.begrippen.filter(b=>!o.kern||b.lg==='k'):[];
