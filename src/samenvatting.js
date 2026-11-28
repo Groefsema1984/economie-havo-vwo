@@ -8,10 +8,11 @@ const SM_CFG = {
   vak: 'Economie',
   groep: 'hfd',          // 'hfd' = hoofdstukken uit l.hfd (Economie Integraal + thema's), 'wereld' = één hoofdstuk per wereld
   exPerHfd: false,       // true = examenvragen per hoofdstuk zoeken in EXAMEN via de eindtermen (mavo)
+  sleutel: 'ecohv-sm',  // eigen opslagsleutel per site (alle sites delen dezelfde github.io-origin)
   bron: 'de hoofdstukken van Economie Integraal en de thema\'s op deze oefensite, de syllabus (eindtermen) en de centrale examens 2018–2026'
 };
 
-const SM_KEY = (typeof DOC_KEY!=='undefined'?DOC_KEY:'docent')+'-sm';
+const SM_KEY = SM_CFG.sleutel;
 const SM_OPT = {doel:1, uitleg:1, begrip:1, oef:1, opg:0, ex:1, exN:2, antw:1, kern:0, et:1};
 let SM=null, SM_CACHE={};
 function smStaat(){
