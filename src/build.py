@@ -6,5 +6,5 @@ from bouw import bouw
 domeinen=['data-%s.js'%x for x in 'ABCDEFGHIJ']
 eigen=['site.js','data-basis.js']+domeinen+['data-examen.js','data-exbronnen.js','data-toponderwerpen.js','data-casussen.js','data-hoofdstukken.js','data-bibliotheek.js','core.js','ui.js','examen.js','docent.js','extra.js','lagen.js','isbga.js','casus.js','data-verbeterd.js']
 # Gedeelde modules (map gedeeld/, in alle oefensites gelijk)
-modules=['account.js','signalen.js','samenvatting.js','kwaliteit.js','update.js']
+modules=['account.js','signalen.js','samenvatting.js','kwaliteit.js','mclengte.js','update.js']
 bouw(d, eigen, modules, dest=sys.argv[1] if len(sys.argv)>1 else None)

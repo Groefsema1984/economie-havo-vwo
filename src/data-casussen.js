@@ -157,7 +157,7 @@ Akker | € 0,60
 Bloem | € 0,78
 Claes | € 0,90`,
  vragen:[
-  cM('Waarom kan Claes zijn prijs niet verhogen om zijn verlies goed te maken?','Hij is hoeveelheidsaanpasser: tegen een hogere prijs koopt niemand zijn tomaten',['De overheid verbiedt een hogere prijs','Zijn kosten zijn te laag','Hij is prijszetter, maar mag het niet'],'Bij volledige mededinging zijn producten homogeen en is de markt transparant; vragers kopen dan bij een ander.',{e:'D.vorm'}),
+  cM('Waarom kan Claes zijn prijs niet verhogen om zijn verlies goed te maken?','Hij is hoeveelheidsaanpasser: tegen een hogere prijs koopt niemand zijn tomaten',['De overheid verbiedt tuinders om een hogere prijs te vragen dan de veiling','Zijn kosten zijn te laag om een hogere prijs te rechtvaardigen bij klanten','Hij is prijszetter, maar de veiling verbiedt hem de prijs te verhogen'],'Bij volledige mededinging zijn producten homogeen en is de markt transparant; vragers kopen dan bij een ander.',{e:'D.vorm'}),
   cR('Bereken de winst van Akker per jaar.',100000,'€','(0,80 − 0,60) × 500.000 = € 100.000.',{e:'D.kosten',hint:'Winst = (prijs − GTK) × afzet.'}),
   cR('Bereken het resultaat van Claes per jaar (een verlies vul je in met een minteken).',-50000,'€','(0,80 − 0,90) × 500.000 = −€ 50.000.',{e:'D.kosten'}),
   cM('Wie is de marginale producent?','Bloem',['Akker','Claes','Geen van drieën'],'De marginale producent heeft de hoogste kosten van de aanbieders die nog net kunnen blijven: Bloem (GTK € 0,78 < € 0,80). Claes maakt verlies.',{e:'D.vorm'}),
@@ -176,7 +176,7 @@ Q in duizenden kilo's per maand, P in euro's per kilo.`,
   cR('Bereken het totale surplus per maand in duizenden euro\'s.',4000,'','PS = ½ × 200 × (30 − 10) = 2.000. Totaal = 2.000 + 2.000 = 4.000 (duizend euro).',{e:'D.vraag',tol:0.5}),
   cO('Door een goede oogst verschuift de aanbodlijn naar rechts. Leg uit wat er gebeurt met het consumentensurplus.',2,`• De evenwichtsprijs daalt en de evenwichtshoeveelheid stijgt (1p)
 • Bestaande kopers betalen minder en er komen kopers bij, dus het consumentensurplus stijgt (1p)`,{e:'D.vraag'}),
-  cM('Waarom is het totale surplus bij volledige mededinging maximaal?','Alle ruil waarbij de betalingsbereidheid hoger is dan de kosten van de aanbieder vindt plaats',['Omdat de producenten geen winst maken','Omdat de prijs zo laag mogelijk is','Omdat de overheid de prijs vaststelt'],'Er wordt geproduceerd tot het punt waar de vraaglijn de aanbodlijn snijdt: er is geen welvaartsverlies.',{e:'D.vraag'}),
+  cM('Waarom is het totale surplus bij volledige mededinging maximaal?','Alle ruil waarbij de betalingsbereidheid hoger is dan de kosten van de aanbieder vindt plaats',['De producenten maken geen winst, dus al het surplus gaat naar de consumenten','De prijs is zo laag mogelijk, dus de consumenten kopen zo veel mogelijk','De overheid stelt de prijs zo vast dat vraag en aanbod precies gelijk zijn'],'Er wordt geproduceerd tot het punt waar de vraaglijn de aanbodlijn snijdt: er is geen welvaartsverlies.',{e:'D.vraag'}),
  ]},
 {id:'d4d',hfd:4,niv:'',lv:'examen',ic:'🎄',titel:'Kerstbomen in december',sub:'Verschuiving van de vraag en het producentensurplus',
  ctx:`Kerstbomen worden verkocht door veel kwekers. In november geldt:
@@ -207,7 +207,7 @@ Een krant kopt: "Kwekers verhogen in december de prijzen om meer te verdienen."`
   cK('Koppel elk bericht aan de marktvorm.',[['1. Netbeheerder','Monopolie'],['2. Kappers','Monopolistische concurrentie'],['3. Telecom','Oligopolie'],['4. Tarwe','Volledige mededinging']],'Eén aanbieder = monopolie; veel aanbieders met heterogene producten = monopolistische concurrentie; enkele grote aanbieders = oligopolie; veel aanbieders met een homogeen product = volledige mededinging.',{e:'D.vorm'}),
   cO('Leg uit waarom een kapper zijn prijs iets kan verhogen zonder al zijn klanten te verliezen.',2,`• Het product is heterogeen: klanten vinden de stijl of de kapper zelf belangrijk (klantenbinding) (1p)
 • Daardoor kiezen niet alle klanten meteen een andere kapper; de kapper heeft een eigen dalende afzetlijn (1p)`,{e:'D.vorm'}),
-  cM('Wat is typisch voor een oligopolie zoals bij de telecombedrijven?','Bedrijven houden rekening met de reactie van de concurrenten',['Elk bedrijf is hoeveelheidsaanpasser','Er is vrije toetreding zonder kosten','Er is maar één aanbieder'],'Bij weinig aanbieders heeft een prijsverlaging van de een direct gevolgen voor de ander: onderlinge afhankelijkheid.',{e:'D.vorm'}),
+  cM('Wat is typisch voor een oligopolie zoals bij de telecombedrijven?','Bedrijven houden rekening met de reactie van de concurrenten',['Elk bedrijf is hoeveelheidsaanpasser en volgt de marktprijs','Er is vrije toetreding zonder kosten voor nieuwe bedrijven','Er is maar één aanbieder, die de prijs zelf bepaalt'],'Bij weinig aanbieders heeft een prijsverlaging van de een direct gevolgen voor de ander: onderlinge afhankelijkheid.',{e:'D.vorm'}),
   cO('Noem een toetredingsdrempel bij de markt voor mobiel internet en leg uit waarom die de concurrentie beperkt.',2,`• Een juiste drempel, bijvoorbeeld: hoge kosten voor een eigen netwerk / dure frequentievergunningen (1p)
 • Nieuwe aanbieders kunnen daardoor moeilijk toetreden, dus blijven er weinig aanbieders met marktmacht (1p)`,{e:'D.vorm'}),
  ]},
@@ -230,7 +230,7 @@ P in euro's per verpakking, Q aantal verpakkingen per maand.`,
  ctx:`Bioscoop Lumen verkoopt op een gewone avond 300 kaartjes van € 12. De bioscoop voert een studentenkorting in: met een geldige studentenpas kost een kaartje € 8. De marginale kosten per bezoeker (schoonmaak, personeel) zijn € 1. Er zijn genoeg lege stoelen.
 Verwachting: er komen 100 studenten extra die anders niet zouden komen. Van de 300 bezoekers die al kwamen, zijn er 40 student; zij gaan ook € 8 betalen.`,
  vragen:[
-  cM('Welke twee voorwaarden moeten gelden voor prijsdiscriminatie?','De markten zijn te scheiden en de prijsgevoeligheid verschilt per groep',['Er is volledige mededinging en het product is homogeen','De overheid geeft toestemming en de kosten zijn gelijk','Alle klanten hebben dezelfde betalingsbereidheid'],'Doorverkoop moet onmogelijk zijn (studentenpas) en studenten moeten prijsgevoeliger zijn.',{e:'D.prijsdisc'}),
+  cM('Welke twee voorwaarden moeten gelden voor prijsdiscriminatie?','De markten zijn te scheiden en de prijsgevoeligheid verschilt per groep',['Er is volledige mededinging en het product is overal homogeen','De overheid geeft toestemming en de kosten zijn voor elke groep gelijk','Alle klanten hebben dezelfde betalingsbereidheid en prijsgevoeligheid'],'Doorverkoop moet onmogelijk zijn (studentenpas) en studenten moeten prijsgevoeliger zijn.',{e:'D.prijsdisc'}),
   cR('Bereken hoeveel de winst stijgt door de 100 extra studenten.',700,'€','100 × (8 − 1) = € 700.',{e:'D.prijsdisc'}),
   cR('Bereken hoeveel winst de bioscoop misloopt doordat de 40 studenten die al kwamen nu € 8 betalen.',160,'€','40 × (12 − 8) = € 160.',{e:'D.prijsdisc'}),
   cR('Bereken de totale verandering van de winst per avond.',540,'€','700 − 160 = € 540.',{e:'D.prijsdisc'}),
@@ -241,7 +241,7 @@ Verwachting: er komen 100 studenten extra die anders niet zouden komen. Van de 3
  ctx:`De Autoriteit Consument en Markt (ACM) heeft vier wegenbouwers betrapt. Ze spraken af wie welke aanbesteding van de provincie zou winnen; de anderen schreven bewust te hoog in. De ACM legt een boete op van 10% van de jaaromzet. De vier bedrijven hadden samen een jaaromzet van € 45 miljoen.`,
  vragen:[
   cR('Bereken de totale boete in miljoenen euro\'s.',4.5,'','10% × 45 = 4,5 miljoen.',{e:'D.falen'}),
-  cM('Welke vorm van concurrentiebeperking is dit?','Een kartel (marktverdeling en prijsafspraak)',['Een fusie','Prijsdiscriminatie','Een patent'],'Bedrijven die zelfstandig blijven maar afspraken maken over prijs of markt vormen een kartel.',{e:'D.vorm'}),
+  cM('Welke vorm van concurrentiebeperking is dit?','Een kartel (marktverdeling en prijsafspraak)',['Een fusie (samengaan van bedrijven)','Prijsdiscriminatie (prijs per klantgroep)','Een patent (octrooi op een uitvinding)'],'Bedrijven die zelfstandig blijven maar afspraken maken over prijs of markt vormen een kartel.',{e:'D.vorm'}),
   cO('Leg uit wat dit kartel betekent voor de welvaart van de provincie en haar inwoners.',2,`• De provincie betaalt een hogere prijs dan bij echte concurrentie, dus belastinggeld wordt duurder besteed / het consumentensurplus daalt (1p)
 • Er gaat welvaart verloren, omdat minder of duurder wordt gebouwd dan bij concurrentie / het surplus verschuift naar de bouwers (1p)`,{e:'D.falen'}),
   cO('Kartels vallen vaak uit elkaar, ook zonder ACM. Leg uit waarom.',2,`• Elk lid kan extra winst maken door stiekem net onder de afgesproken prijs in te schrijven (1p)
@@ -307,7 +307,7 @@ De overheid overweegt een heffing van € 30 per ticket. De aanbodfunctie wordt 
   cO('Leg uit waarom deze heffing de welvaart kan verhogen, terwijl een accijns normaal juist welvaartsverlies geeft.',3,`• Zonder heffing zitten de externe kosten niet in de prijs, dus wordt er meer gevlogen dan maatschappelijk wenselijk (overproductie) (1p)
 • De heffing is gelijk aan de externe kosten: de vervuiler betaalt en de externe kosten worden in de prijs verwerkt (internaliseren) (1p)
 • De hoeveelheid daalt naar het maatschappelijk optimum (80 duizend), waardoor het welvaartsverlies door het externe effect verdwijnt (1p)`,{e:'D.falen'}),
-  cM('Welke andere maatregel pakt hetzelfde externe effect aan?','Verhandelbare emissierechten voor luchtvaartmaatschappijen',['Een maximumprijs voor tickets','Een subsidie op vliegtickets','Een minimumloon voor piloten'],'Emissierechten geven de uitstoot een prijs, net als een heffing.',{e:'D.falen'}),
+  cM('Welke andere maatregel pakt hetzelfde externe effect aan?','Verhandelbare emissierechten voor luchtvaartmaatschappijen',['Een maximumprijs voor vliegtickets naar Europese bestemmingen','Een subsidie op vliegtickets voor gezinnen met kinderen','Een hoger minimumloon voor piloten en cabinepersoneel'],'Emissierechten geven de uitstoot een prijs, net als een heffing.',{e:'D.falen'}),
  ]},
 ];
 
