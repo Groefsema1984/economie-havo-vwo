@@ -4,7 +4,7 @@
 //  vak         naam van het vak zoals leerlingen en docent die zien
 //  examens     hoe de examens van deze site in teksten heten
 //  klasWissel  in de docentweergave van klas kunnen wisselen (zinvol als de inhoud per klas verschilt, zoals havo/vwo)
-const SITE = { id:'ecohv', vak:'Economie havo/vwo', examens:'de centrale examens economie havo/vwo 2018-2026', klasWissel:true };
+const SITE = { id:'ecohv', vak:'Economie havo/vwo', examens:'de centrale examens economie havo/vwo 2018-2026', klasWissel:true, casus:{soort:'hfd'} };
 
 // Samenvattingstool (gedeeld/samenvatting.js)
 const SM_CFG = {
