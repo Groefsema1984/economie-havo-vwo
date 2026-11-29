@@ -3,14 +3,7 @@
 // (uitleg, begrippen met de laag kern/methode/verdieping, oefenvragen en examenvragen), en een samensteller: kies
 // hoofdstukken, paragrafen en uitlegblokken, pas de tekst eventueel aan en druk af of bewaar als pdf.
 // Leerlingen zien dit niet: het zit achter de docentcode.
-// Instellingen per site (de rest van dit bestand is in alle oefensites gelijk):
-const SM_CFG = {
-  vak: 'Economie',
-  groep: 'hfd',          // 'hfd' = hoofdstukken uit l.hfd (Economie Integraal + thema's), 'wereld' = één hoofdstuk per wereld
-  exPerHfd: false,       // true = examenvragen per hoofdstuk zoeken in EXAMEN via de eindtermen (mavo)
-  sleutel: 'ecohv-sm',  // eigen opslagsleutel per site (alle sites delen dezelfde github.io-origin)
-  bron: 'de hoofdstukken van Economie Integraal en de thema\'s op deze oefensite, de syllabus (eindtermen) en de centrale examens 2018–2026'
-};
+// De instellingen per site (SM_CFG: vak, groepering, opslagsleutel, bron) staan in src/site.js van elke site.
 
 const SM_KEY = SM_CFG.sleutel;
 const SM_OPT = {doel:1, uitleg:1, begrip:1, oef:1, opg:0, ex:1, exN:2, antw:1, kern:0, et:1};
