@@ -182,8 +182,8 @@ def splits_invul(v, antw):
         zi = next((i for i, z in enumerate(zinnen) if f'({k})' in z), None)
         zin = zinnen[zi] if zi is not None else ''
         if zi and len(zin) < 50: zin = zinnen[zi - 1] + ' ' + zin   # korte zin: vorige zin erbij voor de context
-        zin = re.sub(r'(?:…|\.\.\.)\s*\(%d\)\s*(?:…|\.\.\.)' % k, '…', zin).strip(' -')
-        zin = re.sub(r'(?:…|\.\.\.)\s*\((\d)\)\s*(?:…|\.\.\.)', r'…(\1)…', zin)
+        # de gevraagde plek houdt zijn nummer; de andere plekken tonen hun keuzes, zodat er maar één open plek is
+        zin = re.sub(r'(?:…|\.\.\.)\s*\((\d)\)\s*(?:…|\.\.\.)', lambda m: f'…({k})…' if int(m.group(1)) == k else (f'[{" / ".join(opties[int(m.group(1))])}]' if int(m.group(1)) in opties else f'…({m.group(1)})…'), zin).strip(' -')
         zin = re.sub(r'^Maak [^:]*:\s*', '', zin)
         zin = re.sub(r'\s+Maak (?:de|van|onderstaande)[^.]*?(?:correct|juist)[^.]*\.?', '', zin)
         uit.append({'k': k, 'zin': zin, 'o': o, 'a': idx})
